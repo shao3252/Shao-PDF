@@ -117,3 +117,7 @@ footer{padding:25px 20px 30px;border-top:1px solid #ffffff10;text-align:center;c
 :root[data-theme="light"] .simple-file-input{background:#f7f4fa}
 :root[data-theme="light"] .simple-file-input::file-selector-button{background:#eee4f8;color:#7623b5}
 @media(max-width:520px){.clean-tool-page{padding-top:23px}.clean-tool-page>.back-link{margin-bottom:20px}.clean-tool-card{padding:15px}.clean-tool-heading{padding-bottom:17px}}
+
+/* Keep tool settings visibly interactive across desktop and mobile browsers. */
+.clean-tool-card .extra-options select,.clean-tool-card .extra-options input{position:relative;z-index:1;pointer-events:auto;cursor:pointer;appearance:auto;-webkit-appearance:menulist;min-height:44px;}
+.clean-tool-card .extra-options select:focus,.clean-tool-card .extra-options input:focus{outline:2px solid var(--purple);outline-offset:2px;}
