@@ -44,17 +44,13 @@
                 <span class="section-note">Choose a tool to begin</span>
             </div>
             <div class="tool-grid">
-                <a class="tool-card featured-tool" href="#workspace">
-                    <span class="tool-icon">▧</span><span class="tool-tag">AVAILABLE NOW</span>
-                    <strong>Image to PDF</strong>
-                    <p>Turn JPG, PNG and WEBP images into a PDF document.</p>
-                    <span class="tool-arrow">Open tool ↗</span>
-                </a>
-                <div class="tool-card planned-tool"><span class="tool-icon">⇄</span><span class="tool-tag">COMING NEXT</span><strong>Merge PDF</strong><p>Combine multiple PDF documents into one file.</p></div>
-                <div class="tool-card planned-tool"><span class="tool-icon">✂</span><span class="tool-tag">COMING NEXT</span><strong>Split PDF</strong><p>Extract pages or divide a document into files.</p></div>
-                <div class="tool-card planned-tool"><span class="tool-icon">◉</span><span class="tool-tag">COMING NEXT</span><strong>Compress PDF</strong><p>Reduce document size for easier sharing.</p></div>
-                <div class="tool-card planned-tool"><span class="tool-icon">▤</span><span class="tool-tag">COMING NEXT</span><strong>PDF to Image</strong><p>Export PDF pages as image files.</p></div>
-                <div class="tool-card planned-tool"><span class="tool-icon">▣</span><span class="tool-tag">COMING NEXT</span><strong>Organize Pages</strong><p>Rotate, reorder and manage PDF pages.</p></div>
+                <button class="tool-card featured-tool" data-tool="image"><span class="tool-icon">▧</span><span class="tool-tag">READY</span><strong>Image to PDF</strong><p>Turn JPG, PNG and WEBP images into a PDF document.</p><span class="tool-arrow">Open tool ↗</span></button>
+                <button class="tool-card" data-tool="merge"><span class="tool-icon">⇄</span><span class="tool-tag">READY</span><strong>Merge PDF</strong><p>Combine multiple PDF documents into one file.</p><span class="tool-arrow">Open tool ↗</span></button>
+                <button class="tool-card" data-tool="split"><span class="tool-icon">✂</span><span class="tool-tag">READY</span><strong>Split PDF</strong><p>Extract selected pages into a new PDF.</p><span class="tool-arrow">Open tool ↗</span></button>
+                <button class="tool-card" data-tool="compress"><span class="tool-icon">◉</span><span class="tool-tag">READY</span><strong>Compress PDF</strong><p>Create a smaller, image-based copy of a PDF.</p><span class="tool-arrow">Open tool ↗</span></button>
+                <button class="tool-card" data-tool="toimage"><span class="tool-icon">▤</span><span class="tool-tag">READY</span><strong>PDF to Image</strong><p>Export PDF pages as PNG images.</p><span class="tool-arrow">Open tool ↗</span></button>
+                <button class="tool-card" data-tool="organize"><span class="tool-icon">▣</span><span class="tool-tag">READY</span><strong>Organize Pages</strong><p>Rotate pages or change their order.</p><span class="tool-arrow">Open tool ↗</span></button>
+                <button class="tool-card" data-tool="imagecompress"><span class="tool-icon">▧</span><span class="tool-tag">READY</span><strong>Image Compressor</strong><p>Resize and compress JPG, PNG and WEBP images.</p><span class="tool-arrow">Open tool ↗</span></button>
             </div>
         </section>
 
@@ -95,6 +91,20 @@
             <div id="message" class="message" role="status" aria-live="polite"></div>
         </section>
 
+
+        <section id="extraWorkspace" class="workspace-section extra-workspace">
+            <div class="section-heading"><div><span class="eyebrow">PDF & IMAGE UTILITIES</span><h2 id="extraTitle">Choose a tool</h2></div><span class="local-note"><i></i> Processed locally</span></div>
+            <div class="tool-panel">
+                <p id="extraDescription">Select a tool above to get started. Your files remain in this browser.</p>
+                <label class="file-picker" for="extraFiles">Choose file(s)</label>
+                <input id="extraFiles" type="file" accept="application/pdf" multiple>
+                <div id="extraOptions" class="extra-options"></div>
+                <button id="runExtra" class="convert-btn" disabled><span>CHOOSE A TOOL</span><b>→</b></button>
+                <div id="extraMessage" class="message" role="status" aria-live="polite"></div>
+            </div>
+            <p class="tool-disclaimer">Note: PDF compression rebuilds pages as images to reduce size; searchable text, links, forms and some document features will not be retained. PDF files that are encrypted or restricted may not be supported. Only process documents you are authorized to edit.</p>
+        </section>
+
         <section class="privacy-footer">
             <span>✦</span><div><strong>Your files. Your device. Your privacy.</strong><p>Image conversion happens in your browser. Your selected images are not uploaded to a SHAO PDF server.</p></div>
         </section>
@@ -109,6 +119,7 @@
     </div>
 
     <script src="script.js"></script>
+    <script src="tools.js"></script>
     <script>
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         window.addEventListener("load", () => {
