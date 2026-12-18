@@ -1,11 +1,11 @@
 {
-  "name": "SHAO PDF - Image to PDF Converter",
+  "name": "SHAO PDF — PDF Studio",
   "short_name": "SHAO PDF",
-  "description": "Convert images into PDF documents easily.",
+  "description": "A private, browser-based workspace for converting and managing PDF documents.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#09090f",
   "theme_color": "#09090f",
   "icons": [
