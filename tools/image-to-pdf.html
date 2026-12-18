@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09090f"><meta name="description" content="Convert images into a PDF."><title>Image to PDF — SHAO PDF</title><link rel="manifest" href="../manifest.json"><link rel="stylesheet" href="../style.css"><script src="../theme.js"></script></head>
+<body><header class="header"><a class="brand" href="../"><span class="brand-mark">S</span><span class="brand-name">SHAO<span>PDF</span></span></a><nav class="top-nav"><a class="nav-link" href="../">← All tools</a></nav></header>
+<main class="container tool-page clean-tool-page"><a class="back-link" href="../">← Back to tools</a>
+<section class="clean-tool-heading"><h1>Image to PDF</h1><p>Choose images and create one PDF.</p></section>
+<section class="clean-tool-card image-pdf-card">
+<label class="field-title" for="imageInput">Choose images</label><input type="file" id="imageInput" class="simple-file-input" accept="image/*" multiple>
+<div class="selected-section"><div class="section-heading compact-heading"><h2>Selected images</h2><span id="imageCount">0 images</span></div><div id="imageList" class="image-list"><div class="empty-state"><strong>No images selected</strong></div></div></div>
+<div class="settings clean-settings"><div class="settings-grid"><div><label for="pageSize">Page size</label><select id="pageSize"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit">Fit to image</option></select></div><div><label for="orientation">Orientation</label><select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div></div></div>
+<button id="convertBtn" class="convert-btn"><span>Create PDF</span><b>→</b></button><div id="message" class="message" role="status" aria-live="polite"></div>
+</section></main><footer class="clean-footer"><a class="footer-brand" href="../">SHAO<span>PDF</span></a></footer>
+<div id="cropModal" class="crop-modal" hidden><div class="crop-toolbar"><button id="cropCancel" class="crop-tool-btn">Cancel</button><span class="crop-title">Crop image</span><button id="cropApply" class="crop-tool-btn apply">Apply</button></div><div id="cropStage" class="crop-stage"><img id="cropImage" alt="Crop preview"><div id="cropBox" class="crop-box"><div id="cropHandle" class="crop-handle"></div></div></div><div class="crop-hint">Drag to move · Drag the corner to resize</div></div>
+<script src="../script.js"></script><script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("../sw.js").catch(()=>{});</script></body></html>

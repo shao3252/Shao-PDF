@@ -1,122 +1,48 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#09090f">
-
-    <title>SHAO PDF</title>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090f">
+<meta name="description" content="Simple PDF and image tools.">
+<title>SHAO PDF</title>
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<script src="./theme.js"></script>
 </head>
-
 <body>
-
-    <header class="header">
-        <div class="logo">
-            SHAO<span>PDF</span>
-        </div>
-        <div class="status">● READY</div>
-    </header>
-
-    <main class="container">
-
-        <section class="hero">
-            <div class="hero-icon">📄</div>
-            <h1>Image to <span>PDF</span></h1>
-            <p>Convert your images into PDF documents easily.</p>
-        </section>
-
-        <section class="upload-section">
-
-            <label for="imageInput" class="upload-box">
-                <div class="upload-icon">＋</div>
-                <h3>Select Images</h3>
-                <p>Tap here to choose images from your gallery</p>
-                <span>JPG • PNG • WEBP</span>
-            </label>
-
-            <input
-                type="file"
-                id="imageInput"
-                accept="image/*"
-                multiple
-                hidden
-            >
-
-        </section>
-
-        <section class="selected-section">
-            <div class="section-heading">
-                <h2>Selected Images</h2>
-                <span id="imageCount">0 Images</span>
-            </div>
-
-            <div id="imageList" class="image-list">
-                <div class="empty-state">
-                    Your selected images will appear here.
-                </div>
-            </div>
-        </section>
-
-        <section class="settings">
-            <h2>PDF Settings</h2>
-
-            <label for="pageSize">Page Size</label>
-            <select id="pageSize">
-                <option value="a4">A4</option>
-                <option value="letter">Letter</option>
-                <option value="fit">Fit to Image</option>
-            </select>
-
-            <label for="orientation">Orientation</label>
-            <select id="orientation">
-                <option value="portrait">Portrait</option>
-                <option value="landscape">Landscape</option>
-            </select>
-        </section>
-
-        <button id="convertBtn" class="convert-btn">
-            CONVERT TO PDF →
-        </button>
-
-        <div id="message" class="message"></div>
-
-    </main>
-
-    <footer>
-        <p>SHAO PDF © 2026</p>
-        <span>Simple • Fast • Free</span>
-    </footer>
-
-
-    <!-- CROP MODAL -->
-    <div id="cropModal" class="crop-modal" hidden>
-        <div class="crop-toolbar">
-            <button id="cropCancel" class="crop-tool-btn">CANCEL</button>
-            <span class="crop-title">Crop Image</span>
-            <button id="cropApply" class="crop-tool-btn apply">APPLY</button>
-        </div>
-        <div id="cropStage" class="crop-stage">
-            <img id="cropImage" alt="Crop preview">
-            <div id="cropBox" class="crop-box">
-                <div id="cropHandle" class="crop-handle"></div>
-            </div>
-        </div>
-        <div class="crop-hint">Drag box to move • Drag corner to resize</div>
-    </div>
-
-    <script src="script.js"></script>
-    <script>
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(function () {
-            console.log("Service worker registration skipped.");
-        });
-    });
-}
+<header class="header">
+  <a class="brand" href="./"><span class="brand-mark">S</span><span class="brand-name">SHAO<span>PDF</span></span></a>
+  <nav class="top-nav"><a class="nav-link active" href="./">Home</a></nav>
+</header>
+<main class="container simple-home">
+  <section class="simple-heading">
+    <h1>PDF Tools</h1>
+    <p>Choose a tool</p>
+  </section>
+  <div class="tool-search"><span aria-hidden="true">⌕</span><input id="toolSearch" type="search" placeholder="Search tools..." aria-label="Search tools"></div>
+  <p id="noToolsFound" class="no-tools-found" hidden>No tools found.</p>
+  <div class="tool-list">
+    <a class="tool-row" href="tools/image-to-pdf.html"><span class="tool-icon">▧</span><strong>Image to PDF</strong><span class="tool-arrow">›</span></a>
+    <a class="tool-row" href="tools/merge-pdf.html"><span class="tool-icon">⇄</span><strong>Merge PDF</strong><span class="tool-arrow">›</span></a>
+    <a class="tool-row" href="tools/split-pdf.html"><span class="tool-icon">✂</span><strong>Split PDF</strong><span class="tool-arrow">›</span></a>
+    <a class="tool-row" href="tools/compress-pdf.html"><span class="tool-icon">◉</span><strong>Compress PDF</strong><span class="tool-arrow">›</span></a>
+    <a class="tool-row" href="tools/pdf-to-image.html"><span class="tool-icon">▤</span><strong>PDF to Image</strong><span class="tool-arrow">›</span></a>
+    <a class="tool-row" href="tools/organize-pdf.html"><span class="tool-icon">▣</span><strong>Organize PDF Pages</strong><span class="tool-arrow">›</span></a>
+    <a class="tool-row" href="tools/image-compressor.html"><span class="tool-icon">▧</span><strong>Image Compressor</strong><span class="tool-arrow">›</span></a>
+  </div>
+</main>
+<footer class="simple-footer"><small>SHAO PDF</small></footer>
+<script>
+const search=document.getElementById("toolSearch");
+const rows=[...document.querySelectorAll(".tool-row")];
+const empty=document.getElementById("noToolsFound");
+search.addEventListener("input",()=>{
+ const q=search.value.trim().toLowerCase();let count=0;
+ rows.forEach(row=>{const show=row.innerText.toLowerCase().includes(q);row.hidden=!show;if(show)count++;});
+ empty.hidden=count!==0;
+});
 </script>
-
+<script>if("serviceWorker"in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
 </body>
 </html>
