@@ -31,7 +31,7 @@ function renderOptions(){
  files.multiple=["merge","imagecompress"].includes(active);
  files.value="";
  run.disabled=active==="image";
- run.querySelector("span").textContent=active==="image"?"USE IMAGE TO PDF WORKSPACE":"RUN "+definitions[active][0].toUpperCase();
+ run.querySelector("span").textContent=({merge:"Merge PDF",split:"Extract pages",compress:"Compress PDF",toimage:"Download images",organize:"Save changes",imagecompress:"Compress images"})[active]||"Continue";
  msg.textContent="";
 }
 if(title && definitions[active]){ title.textContent=definitions[active][0]; desc.textContent=definitions[active][1]; renderOptions(); }
@@ -83,7 +83,7 @@ async function runTool(){
    status("Compressed "+chosen.length+" image(s).");
   }
  }catch(e){console.error(e);status(e.message||"Something went wrong. Please try another file.")}
- finally{run.disabled=false;run.querySelector("span").textContent="RUN "+definitions[active][0].toUpperCase()}
+ finally{run.disabled=false;run.querySelector("span").textContent=({merge:"Merge PDF",split:"Extract pages",compress:"Compress PDF",toimage:"Download images",organize:"Save changes",imagecompress:"Compress images"})[active]||"Continue"}
 }
 run.addEventListener("click",runTool);
 })();
