@@ -69,3 +69,22 @@ footer{padding:25px 20px 30px;border-top:1px solid #ffffff10;text-align:center;c
 @media(max-width:560px){.top-nav{gap:8px}.privacy-pill{display:none}.theme-toggle{padding:8px 10px;font-size:9px}}
 
 .tool-search{position:relative;margin:0 20px 18px;max-width:430px}.tool-search>span{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:21px;color:var(--muted)}.tool-search input{width:100%;padding:13px 15px 13px 42px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);outline:none;font:inherit;font-size:12px}.tool-search input:focus{border-color:var(--purple)}.no-tools-found{margin:20px;color:var(--muted);font-size:12px}.tool-card[hidden]{display:none}
+
+
+/* Simple home page with a clean vertical tool list */
+.simple-home{max-width:760px;padding-top:48px;padding-bottom:55px}
+.simple-heading{padding:0 4px 22px}
+.simple-heading h1{font:800 clamp(28px,4vw,38px)/1.2 Manrope,sans-serif;letter-spacing:-1px}
+.simple-heading p{margin-top:6px;color:var(--muted);font-size:13px}
+.simple-home .tool-search{margin:0 0 16px;max-width:none}
+.tool-list{display:flex;flex-direction:column;gap:8px}
+.tool-row{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 15px;border:1px solid var(--border);border-radius:12px;background:var(--surface);transition:border-color .18s,background .18s}
+.tool-row:hover{border-color:var(--purple);background:var(--surface-2)}
+.tool-row .tool-icon{flex:0 0 40px;width:40px;height:40px;margin:0;font-size:20px}
+.tool-row strong{flex:1;font-size:13px;font-weight:650}
+.tool-row .tool-arrow{margin:0;padding:0;color:var(--muted);font-size:24px;font-weight:400}
+.tool-row[hidden]{display:none}
+.simple-footer{padding:18px;text-align:center;border-top:1px solid var(--border);color:var(--muted);font-size:10px}
+:root[data-theme="light"] .tool-row{background:#fff}
+:root[data-theme="light"] .tool-row:hover{background:#f3edf9}
+@media(max-width:520px){.simple-home{padding-top:32px}.tool-row{min-height:62px;padding:9px 12px}.tool-row strong{font-size:12px}}
