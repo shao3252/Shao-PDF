@@ -40,7 +40,12 @@ cards.forEach(card=>card.addEventListener("click",()=>{
  if(title) title.textContent=definitions[active][0];if(desc) desc.textContent=definitions[active][1];
  panel.scrollIntoView({behavior:"smooth",block:"start"});renderOptions();
 }));
-function status(t){msg.textContent=t}
+function status(t){if(msg)msg.textContent=t}
+function value(id){
+ const el=$(id);
+ if(!el) throw new Error("A required setting ("+id+") did not load. Please refresh this page and try again.");
+ return el.value;
+}
 function loadScript(src,check){
  if(check())return Promise.resolve();
  return new Promise((resolve,reject)=>{const s=document.createElement("script");s.src=src;s.onload=()=>check()?resolve():reject(Error("Library did not initialize"));s.onerror=()=>reject(Error("Could not load the required PDF library. Check your internet connection and try again."));document.head.appendChild(s)});
@@ -50,7 +55,10 @@ async function pdfJs(){await loadScript("https://cdnjs.cloudflare.com/ajax/libs/
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 function safeName(s){return (s||"document").replace(/\.pdf$/i,"").replace(/[^a-z0-9_-]+/gi,"-").slice(0,50)||"document"}
 async function runTool(){
- const chosen=Array.from(files.files||[]);
+ const required={split:["pageRanges"],organize:["orgAction","degrees","pageOrder"],toimage:["imgFormat"],compress:["quality","scale"],imagecompress:["imgQuality","maxWidth"]};
+ const missing=(required[active]||[]).some(id=>!$(id));
+ if(missing) renderOptions();
+ const chosen=Array.from((files&&files.files)||[]);
  if(!chosen.length){status("Please choose the required file(s) first.");return}
  run.disabled=true;run.querySelector("span").textContent="PROCESSING…";
  try{
