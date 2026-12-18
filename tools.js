@@ -34,10 +34,10 @@ function renderOptions(){
  run.querySelector("span").textContent=({merge:"Merge PDF",split:"Extract pages",compress:"Compress PDF",toimage:"Download images",organize:"Save changes",imagecompress:"Compress images"})[active]||"Continue";
  msg.textContent="";
 }
-if(title && definitions[active]){ title.textContent=definitions[active][0]; desc.textContent=definitions[active][1]; renderOptions(); }
+if(definitions[active]){ if(title) title.textContent=definitions[active][0]; if(desc) desc.textContent=definitions[active][1]; renderOptions(); }
 cards.forEach(card=>card.addEventListener("click",()=>{
  active=card.dataset.tool;
- title.textContent=definitions[active][0];desc.textContent=definitions[active][1];
+ if(title) title.textContent=definitions[active][0];if(desc) desc.textContent=definitions[active][1];
  panel.scrollIntoView({behavior:"smooth",block:"start"});renderOptions();
 }));
 function status(t){msg.textContent=t}
