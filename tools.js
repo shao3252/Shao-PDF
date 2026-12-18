@@ -5,7 +5,7 @@ const $ = id => document.getElementById(id);
 const cards = document.querySelectorAll("[data-tool]");
 const panel = $("extraWorkspace"), title = $("extraTitle"), desc = $("extraDescription");
 const files = $("extraFiles"), options = $("extraOptions"), run = $("runExtra"), msg = $("extraMessage");
-let active = "image";
+let active = document.body.dataset.tool || "image";
 const definitions = {
  image:["Image to PDF","Use the Image to PDF workspace above to select, crop and convert pictures."],
  merge:["Merge PDF","Select two or more PDF files. They will be combined in the order selected."],
@@ -34,7 +34,7 @@ function renderOptions(){
  run.querySelector("span").textContent=active==="image"?"USE IMAGE TO PDF WORKSPACE":"RUN "+definitions[active][0].toUpperCase();
  msg.textContent="";
 }
-cards.forEach(card=>card.addEventListener("click",()=>{
+if(title && definitions[active]){ title.textContent=definitions[active][0]; desc.textContent=definitions[active][1]; renderOptions(); }\ncards.forEach(card=>card.addEventListener("click",()=>{
  active=card.dataset.tool;
  title.textContent=definitions[active][0];desc.textContent=definitions[active][1];
  panel.scrollIntoView({behavior:"smooth",block:"start"});renderOptions();
