@@ -22,9 +22,9 @@ function renderOptions(){
  merge:"",
  split:field("Pages to extract","pageRanges","text","1-1",'placeholder="e.g. 1,3-5"') ,
  compress:select("Image quality","quality",[["0.55","Smaller file"],["0.7","Balanced"],["0.85","Higher quality"]])+select("Render scale","scale",[["0.8","Smaller"],["1","Standard"],["1.3","Sharper"]]),
- toimage:select("Image format","imgFormat",[["png","PNG"],["jpeg","JPEG"]]),
+ toimage:select("Image format","imgFormat",[["png","PNG"],["jpeg","JPG"],["webp","WEBP"]]),
  organize:select("Action","orgAction",[["rotate","Rotate all pages"],["reorder","Reorder pages"]])+field("Degrees (90, 180, 270)","degrees","number","90",'min="90" max="270" step="90"')+field("New page order","pageOrder","text","",'placeholder="e.g. 3,1,2"'),
- imagecompress:select("Output quality","imgQuality",[["0.65","Smaller"],["0.8","Balanced"],["0.92","Higher"]])+field("Maximum width (px)","maxWidth","number","2000",'min="100" max="10000"')
+ imagecompress:select("Output format","imgOutput",[["jpeg","JPG"],["png","PNG"],["webp","WEBP"]])+select("Output quality","imgQuality",[["0.65","Smaller"],["0.8","Balanced"],["0.92","Higher"]])+field("Maximum width (px)","maxWidth","number","2000",'min="100" max="10000"')
  };
  options.innerHTML=common[active]||"";
  files.accept=active==="imagecompress"?"image/*":"application/pdf";
@@ -55,7 +55,7 @@ async function pdfJs(){await loadScript("https://cdnjs.cloudflare.com/ajax/libs/
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
 function safeName(s){return (s||"document").replace(/\.pdf$/i,"").replace(/[^a-z0-9_-]+/gi,"-").slice(0,50)||"document"}
 async function runTool(){
- const required={split:["pageRanges"],organize:["orgAction","degrees","pageOrder"],toimage:["imgFormat"],compress:["quality","scale"],imagecompress:["imgQuality","maxWidth"]};
+ const required={split:["pageRanges"],organize:["orgAction","degrees","pageOrder"],toimage:["imgFormat"],compress:["quality","scale"],imagecompress:["imgOutput","imgQuality","maxWidth"]};
  const missing=(required[active]||[]).some(id=>!$(id));
  if(missing) renderOptions();
  const chosen=Array.from((files&&files.files)||[]);
@@ -79,15 +79,17 @@ async function runTool(){
    download(new Blob([await doc.save()],{type:"application/pdf"}),safeName(chosen[0].name)+"-edited.pdf");status("PDF updated successfully.");
   }else if(active==="toimage"){
    const pdfjs=await pdfJs(),pdf=await pdfjs.getDocument({data:await chosen[0].arrayBuffer()}).promise,fmt=value("imgFormat");
-   for(let n=1;n<=pdf.numPages;n++){status("Rendering page "+n+" of "+pdf.numPages+"…");const page=await pdf.getPage(n),vp=page.getViewport({scale:1.5}),canvas=document.createElement("canvas");canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);await page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;const blob=await new Promise(r=>canvas.toBlob(r,fmt==="jpeg"?"image/jpeg":"image/png",.9));download(blob,safeName(chosen[0].name)+"-page-"+n+"."+(fmt==="jpeg"?"jpg":"png"));canvas.width=canvas.height=1}
+   const mime=fmt==="jpeg"?"image/jpeg":fmt==="webp"?"image/webp":"image/png",ext=fmt==="jpeg"?"jpg":fmt;
+   for(let n=1;n<=pdf.numPages;n++){status("Rendering page "+n+" of "+pdf.numPages+"…");const page=await pdf.getPage(n),vp=page.getViewport({scale:1.5}),canvas=document.createElement("canvas");canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);await page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;const blob=await new Promise(r=>canvas.toBlob(r,mime,.9));if(!blob)throw Error("This image format is not supported by your browser.");download(blob,safeName(chosen[0].name)+"-page-"+n+"."+ext);canvas.width=canvas.height=1}
    status("Exported "+pdf.numPages+" page image(s). Your browser may ask permission for multiple downloads.");
   }else if(active==="compress"){
    const pdfjs=await pdfJs(),P=await pdfLib(),pdf=await pdfjs.getDocument({data:await chosen[0].arrayBuffer()}).promise,out=await P.PDFDocument.create(),quality=Number(value("quality")),scale=Number(value("scale"));
    for(let n=1;n<=pdf.numPages;n++){status("Compressing page "+n+" of "+pdf.numPages+"…");const page=await pdf.getPage(n),vp=page.getViewport({scale}),canvas=document.createElement("canvas");canvas.width=Math.ceil(vp.width);canvas.height=Math.ceil(vp.height);await page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;const data=canvas.toDataURL("image/jpeg",quality),img=await out.embedJpg(data),p=out.addPage([vp.width/scale,vp.height/scale]);p.drawImage(img,{x:0,y:0,width:vp.width/scale,height:vp.height/scale});canvas.width=canvas.height=1}
    download(new Blob([await out.save({useObjectStreams:true})],{type:"application/pdf"}),safeName(chosen[0].name)+"-compressed.pdf");status("Compressed copy created. Compare its quality and size with the original.");
   }else if(active==="imagecompress"){
-   const q=Number(value("imgQuality")),max=Number(value("maxWidth"));if(!Number.isFinite(max)||max<100||max>10000)throw Error("Maximum width must be between 100 and 10000 pixels.");
-   for(let i=0;i<chosen.length;i++){status("Compressing image "+(i+1)+" of "+chosen.length+"…");const img=await createImageBitmap(chosen[i]),scale=Math.min(1,max/img.width),canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);const blob=await new Promise(r=>canvas.toBlob(r,"image/jpeg",q));download(blob,safeName(chosen[i].name)+".jpg");img.close();canvas.width=canvas.height=1}
+   const q=Number(value("imgQuality")),max=Number(value("maxWidth")),fmt=value("imgOutput");if(!Number.isFinite(max)||max<100||max>10000)throw Error("Maximum width must be between 100 and 10000 pixels.");
+   const mime=fmt==="png"?"image/png":fmt==="webp"?"image/webp":"image/jpeg",ext=fmt==="jpeg"?"jpg":fmt;
+   for(let i=0;i<chosen.length;i++){status("Compressing image "+(i+1)+" of "+chosen.length+"…");const img=await createImageBitmap(chosen[i]),scale=Math.min(1,max/img.width),canvas=document.createElement("canvas");canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);const blob=await new Promise(r=>canvas.toBlob(r,mime,q));if(!blob)throw Error("This image format is not supported by your browser.");download(blob,safeName(chosen[i].name)+"."+ext);img.close();canvas.width=canvas.height=1}
    status("Compressed "+chosen.length+" image(s).");
   }
  }catch(e){console.error(e);status(e.message||"Something went wrong. Please try another file.")}
