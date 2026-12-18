@@ -1,4 +1,4 @@
-const CACHE_NAME = "shao-pdf-v10";
+const CACHE_NAME = "shao-pdf-v11";
 
 const FILES_TO_CACHE = [
     "./",
