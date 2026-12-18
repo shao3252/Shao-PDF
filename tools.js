@@ -34,7 +34,8 @@ function renderOptions(){
  run.querySelector("span").textContent=active==="image"?"USE IMAGE TO PDF WORKSPACE":"RUN "+definitions[active][0].toUpperCase();
  msg.textContent="";
 }
-if(title && definitions[active]){ title.textContent=definitions[active][0]; desc.textContent=definitions[active][1]; renderOptions(); }\ncards.forEach(card=>card.addEventListener("click",()=>{
+if(title && definitions[active]){ title.textContent=definitions[active][0]; desc.textContent=definitions[active][1]; renderOptions(); }
+cards.forEach(card=>card.addEventListener("click",()=>{
  active=card.dataset.tool;
  title.textContent=definitions[active][0];desc.textContent=definitions[active][1];
  panel.scrollIntoView({behavior:"smooth",block:"start"});renderOptions();
