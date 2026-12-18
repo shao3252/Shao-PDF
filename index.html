@@ -4,119 +4,117 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#09090f">
-
-    <title>SHAO PDF</title>
-
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="SHAO PDF is a private, browser-based PDF workspace for converting and managing documents.">
+    <title>SHAO PDF — PDF Studio</title>
     <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
     <header class="header">
-        <div class="logo">
-            SHAO<span>PDF</span>
-        </div>
-        <div class="status">● READY</div>
+        <a class="brand" href="./" aria-label="SHAO PDF home">
+            <span class="brand-mark">S</span>
+            <span class="brand-name">SHAO<span>PDF</span><small>PDF STUDIO</small></span>
+        </a>
+        <nav class="top-nav" aria-label="Main navigation">
+            <a class="nav-link active" href="#tools">Tools</a>
+            <a class="nav-link" href="#workspace">Workspace</a>
+            <span class="privacy-pill"><i></i> PRIVATE &amp; LOCAL</span>
+        </nav>
     </header>
 
     <main class="container">
-
-        <section class="hero">
-            <div class="hero-icon">📄</div>
-            <h1>Image to <span>PDF</span></h1>
-            <p>Convert your images into PDF documents easily.</p>
+        <section class="welcome">
+            <div class="welcome-copy">
+                <span class="eyebrow">YOUR DOCUMENT WORKSPACE</span>
+                <h1>Make documents<br><span>work for you.</span></h1>
+                <p>Simple tools for your PDFs and images. Process files directly in your browser, with privacy at the center.</p>
+                <a class="primary-link" href="#tools">Explore PDF tools <span>↗</span></a>
+            </div>
+            <div class="welcome-art" aria-hidden="true">
+                <div class="art-glow"></div>
+                <div class="paper paper-back"></div>
+                <div class="paper paper-front"><span>PDF</span><b>✦</b><i></i><i></i><i></i></div>
+                <div class="art-chip">✦ &nbsp; DOCUMENTS, SIMPLIFIED</div>
+            </div>
         </section>
 
-        <section class="upload-section">
-
-            <label for="imageInput" class="upload-box">
-                <div class="upload-icon">＋</div>
-                <h3>Select Images</h3>
-                <p>Tap here to choose images from your gallery</p>
-                <span>JPG • PNG • WEBP</span>
-            </label>
-
-            <input
-                type="file"
-                id="imageInput"
-                accept="image/*"
-                multiple
-                hidden
-            >
-
-        </section>
-
-        <section class="selected-section">
+        <section id="tools" class="tools-section">
             <div class="section-heading">
-                <h2>Selected Images</h2>
-                <span id="imageCount">0 Images</span>
+                <div><span class="eyebrow">GET STARTED</span><h2>PDF tools</h2></div>
+                <span class="section-note">Choose a tool to begin</span>
+            </div>
+            <div class="tool-grid">
+                <a class="tool-card featured-tool" href="#workspace">
+                    <span class="tool-icon">▧</span><span class="tool-tag">AVAILABLE NOW</span>
+                    <strong>Image to PDF</strong>
+                    <p>Turn JPG, PNG and WEBP images into a PDF document.</p>
+                    <span class="tool-arrow">Open tool ↗</span>
+                </a>
+                <div class="tool-card planned-tool"><span class="tool-icon">⇄</span><span class="tool-tag">COMING NEXT</span><strong>Merge PDF</strong><p>Combine multiple PDF documents into one file.</p></div>
+                <div class="tool-card planned-tool"><span class="tool-icon">✂</span><span class="tool-tag">COMING NEXT</span><strong>Split PDF</strong><p>Extract pages or divide a document into files.</p></div>
+                <div class="tool-card planned-tool"><span class="tool-icon">◉</span><span class="tool-tag">COMING NEXT</span><strong>Compress PDF</strong><p>Reduce document size for easier sharing.</p></div>
+                <div class="tool-card planned-tool"><span class="tool-icon">▤</span><span class="tool-tag">COMING NEXT</span><strong>PDF to Image</strong><p>Export PDF pages as image files.</p></div>
+                <div class="tool-card planned-tool"><span class="tool-icon">▣</span><span class="tool-tag">COMING NEXT</span><strong>Organize Pages</strong><p>Rotate, reorder and manage PDF pages.</p></div>
+            </div>
+        </section>
+
+        <section id="workspace" class="workspace-section">
+            <div class="section-heading">
+                <div><span class="eyebrow">IMAGE CONVERTER</span><h2>Image to PDF</h2></div>
+                <span class="local-note"><i></i> Files stay on your device</span>
             </div>
 
-            <div id="imageList" class="image-list">
-                <div class="empty-state">
-                    Your selected images will appear here.
+            <section class="upload-section">
+                <label for="imageInput" class="upload-box">
+                    <div class="upload-icon">＋</div>
+                    <h3>Select images</h3>
+                    <p>Choose images from your device or tap to browse</p>
+                    <span>JPG <b>•</b> PNG <b>•</b> WEBP</span>
+                </label>
+                <input type="file" id="imageInput" accept="image/*" multiple hidden>
+            </section>
+
+            <section class="selected-section">
+                <div class="section-heading compact-heading">
+                    <h2>Selected images</h2><span id="imageCount">0 Images</span>
                 </div>
-            </div>
+                <div id="imageList" class="image-list">
+                    <div class="empty-state"><span>▧</span><strong>No images selected yet</strong><p>Your chosen images will appear here.</p></div>
+                </div>
+            </section>
+
+            <section class="settings">
+                <div class="settings-title"><span class="settings-icon">⚙</span><div><h2>PDF settings</h2><p>Customize your document layout</p></div></div>
+                <div class="settings-grid">
+                    <div><label for="pageSize">Page size</label><select id="pageSize"><option value="a4">A4</option><option value="letter">Letter</option><option value="fit">Fit to image</option></select></div>
+                    <div><label for="orientation">Orientation</label><select id="orientation"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></div>
+                </div>
+            </section>
+
+            <button id="convertBtn" class="convert-btn"><span>CREATE PDF</span><b>→</b></button>
+            <div id="message" class="message" role="status" aria-live="polite"></div>
         </section>
 
-        <section class="settings">
-            <h2>PDF Settings</h2>
-
-            <label for="pageSize">Page Size</label>
-            <select id="pageSize">
-                <option value="a4">A4</option>
-                <option value="letter">Letter</option>
-                <option value="fit">Fit to Image</option>
-            </select>
-
-            <label for="orientation">Orientation</label>
-            <select id="orientation">
-                <option value="portrait">Portrait</option>
-                <option value="landscape">Landscape</option>
-            </select>
+        <section class="privacy-footer">
+            <span>✦</span><div><strong>Your files. Your device. Your privacy.</strong><p>Image conversion happens in your browser. Your selected images are not uploaded to a SHAO PDF server.</p></div>
         </section>
-
-        <button id="convertBtn" class="convert-btn">
-            CONVERT TO PDF →
-        </button>
-
-        <div id="message" class="message"></div>
-
     </main>
 
-    <footer>
-        <p>SHAO PDF © 2026</p>
-        <span>Simple • Fast • Free</span>
-    </footer>
+    <footer><a class="footer-brand" href="./">SHAO<span>PDF</span></a><p>Simple tools. Private workflow.</p><small>© 2026 SHAO PDF</small></footer>
 
-
-    <!-- CROP MODAL -->
     <div id="cropModal" class="crop-modal" hidden>
-        <div class="crop-toolbar">
-            <button id="cropCancel" class="crop-tool-btn">CANCEL</button>
-            <span class="crop-title">Crop Image</span>
-            <button id="cropApply" class="crop-tool-btn apply">APPLY</button>
-        </div>
-        <div id="cropStage" class="crop-stage">
-            <img id="cropImage" alt="Crop preview">
-            <div id="cropBox" class="crop-box">
-                <div id="cropHandle" class="crop-handle"></div>
-            </div>
-        </div>
-        <div class="crop-hint">Drag box to move • Drag corner to resize</div>
+        <div class="crop-toolbar"><button id="cropCancel" class="crop-tool-btn">CANCEL</button><span class="crop-title">Crop image</span><button id="cropApply" class="crop-tool-btn apply">APPLY</button></div>
+        <div id="cropStage" class="crop-stage"><img id="cropImage" alt="Crop preview"><div id="cropBox" class="crop-box"><div id="cropHandle" class="crop-handle"></div></div></div>
+        <div class="crop-hint">Drag the frame to move · Drag the corner to resize</div>
     </div>
 
     <script src="script.js"></script>
     <script>
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(function () {
-            console.log("Service worker registration skipped.");
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js").catch(() => console.log("Offline support unavailable."));
         });
-    });
-}
-</script>
-
+    }
+    </script>
 </body>
 </html>
