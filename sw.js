@@ -1,10 +1,11 @@
-const CACHE_NAME = "shao-pdf-v4";
+const CACHE_NAME = "shao-pdf-v5";
 
 const FILES_TO_CACHE = [
     "./",
     "./index.html",
     "./style.css",
     "./script.js",
+    "./tools.js",
     "./manifest.json",
     "./icon.png"
 ];
