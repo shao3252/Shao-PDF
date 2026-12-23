@@ -121,3 +121,11 @@ footer{padding:25px 20px 30px;border-top:1px solid #ffffff10;text-align:center;c
 /* Keep tool settings visibly interactive across desktop and mobile browsers. */
 .clean-tool-card .extra-options select,.clean-tool-card .extra-options input{position:relative;z-index:1;pointer-events:auto;cursor:pointer;appearance:auto;-webkit-appearance:menulist;min-height:44px;}
 .clean-tool-card .extra-options select:focus,.clean-tool-card .extra-options input:focus{outline:2px solid var(--purple);outline-offset:2px;}
+
+/* Native, always-visible controls for standalone tools. */
+.clean-tool-card .extra-options label{min-width:0;cursor:pointer;}
+.clean-tool-card .extra-options label[hidden]{display:none!important;}
+.clean-tool-card .extra-options input,.clean-tool-card .extra-options select{position:relative;z-index:2;display:block;width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--text);font:inherit;font-size:13px;pointer-events:auto;cursor:pointer;appearance:auto;-webkit-appearance:auto;touch-action:manipulation;}
+.clean-tool-card .extra-options input:focus,.clean-tool-card .extra-options select:focus{outline:2px solid var(--purple);outline-offset:2px;border-color:var(--purple);}
+:root[data-theme="light"] .clean-tool-card .extra-options input,:root[data-theme="light"] .clean-tool-card .extra-options select{background:#fff;color:#211b2b;border-color:#d9d2e2;color-scheme:light;}
+:root:not([data-theme="light"]) .clean-tool-card .extra-options input,:root:not([data-theme="light"]) .clean-tool-card .extra-options select{color-scheme:dark;}
