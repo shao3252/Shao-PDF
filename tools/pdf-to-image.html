@@ -8,7 +8,9 @@
 <section id="extraWorkspace" class="clean-tool-card">
 <label class="field-title" for="extraFiles">Choose file</label>
 <input id="extraFiles" class="simple-file-input" type="file" accept="application/pdf" >
-<div id="extraOptions" class="extra-options"></div>
+<div id="extraOptions" class="extra-options" data-static-options="true">
+<label for="imgFormat">Image format<select id="imgFormat"><option value="png" selected>PNG</option><option value="jpeg">JPG</option><option value="webp">WEBP</option></select></label>
+</div>
 <button id="runExtra" class="convert-btn"><span>PDF to Image</span><b>→</b></button>
 <p id="extraMessage" class="message" role="status" aria-live="polite"></p>
 </section></main>
