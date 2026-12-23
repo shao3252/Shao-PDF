@@ -11,9 +11,9 @@ const definitions = {
  merge:["Merge PDF","Select two or more PDF files. They will be combined in the order selected."],
  split:["Split PDF","Choose one PDF and enter the page numbers to extract, for example: 1,3-5."],
  compress:["Compress PDF","Choose one PDF. Pages will be rasterized into a smaller image-based PDF."],
- toimage:["PDF to Image","Choose one PDF. Each page will be exported as a PNG image."],
+ toimage:["PDF to Image","Choose a format, then save each PDF page as an image."],
  organize:["Organize PDF Pages","Choose one PDF. Rotate all pages or enter a new page order, for example: 3,1,2."],
- imagecompress:["Image Compressor","Choose one or more images to resize and compress into downloadable JPG files."]
+ imagecompress:["Image Compressor","Choose the output format, quality and maximum image width."]
 };
 function field(label,id,type="text",value="",hint=""){return '<label>'+label+'<input id="'+id+'" type="'+type+'" value="'+value+'" '+hint+'></label>'}
 function select(label,id,choices){return '<label>'+label+'<select id="'+id+'">'+choices.map(x=>'<option value="'+x[0]+'">'+x[1]+'</option>').join("")+'</select></label>'}
@@ -26,7 +26,7 @@ function renderOptions(){
  organize:select("Action","orgAction",[["rotate","Rotate all pages"],["reorder","Reorder pages"]])+field("Degrees (90, 180, 270)","degrees","number","90",'min="90" max="270" step="90"')+field("New page order","pageOrder","text","",'placeholder="e.g. 3,1,2"'),
  imagecompress:select("Output format","imgOutput",[["jpeg","JPG"],["png","PNG"],["webp","WEBP"]])+select("Output quality","imgQuality",[["0.65","Smaller"],["0.8","Balanced"],["0.92","Higher"]])+field("Maximum width (px)","maxWidth","number","2000",'min="100" max="10000"')
  };
- options.innerHTML=common[active]||"";
+ if(options.dataset.staticOptions!=="true") options.innerHTML=common[active]||"";
  files.accept=active==="imagecompress"?"image/*":"application/pdf";
  files.multiple=["merge","imagecompress"].includes(active);
  files.value="";
@@ -35,6 +35,16 @@ function renderOptions(){
  msg.textContent="";
 }
 if(definitions[active]){ if(title) title.textContent=definitions[active][0]; if(desc) desc.textContent=definitions[active][1]; renderOptions(); }
+const orgAction=$("orgAction");
+if(orgAction){
+ const syncOrganizeFields=()=>{
+  const rotate=orgAction.value==="rotate";
+  $("degrees").closest("label").hidden=!rotate;
+  $("pageOrder").closest("label").hidden=rotate;
+ };
+ orgAction.addEventListener("change",syncOrganizeFields);
+ syncOrganizeFields();
+}
 cards.forEach(card=>card.addEventListener("click",()=>{
  active=card.dataset.tool;
  if(title) title.textContent=definitions[active][0];if(desc) desc.textContent=definitions[active][1];
