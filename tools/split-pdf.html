@@ -8,7 +8,9 @@
 <section id="extraWorkspace" class="clean-tool-card">
 <label class="field-title" for="extraFiles">Choose file</label>
 <input id="extraFiles" class="simple-file-input" type="file" accept="application/pdf" >
-<div id="extraOptions" class="extra-options"></div>
+<div id="extraOptions" class="extra-options" data-static-options="true">
+<label for="pageRanges">Pages to extract<input id="pageRanges" type="text" value="1-1" placeholder="e.g. 1,3-5" autocomplete="off"></label>
+</div>
 <button id="runExtra" class="convert-btn"><span>Split PDF</span><b>→</b></button>
 <p id="extraMessage" class="message" role="status" aria-live="polite"></p>
 </section></main>
