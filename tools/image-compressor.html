@@ -8,7 +8,11 @@
 <section id="extraWorkspace" class="clean-tool-card">
 <label class="field-title" for="extraFiles">Choose files</label>
 <input id="extraFiles" class="simple-file-input" type="file" accept="image/*" multiple>
-<div id="extraOptions" class="extra-options"></div>
+<div id="extraOptions" class="extra-options" data-static-options="true">
+<label for="imgOutput">Output format<select id="imgOutput"><option value="jpeg" selected>JPG</option><option value="png">PNG</option><option value="webp">WEBP</option></select></label>
+<label for="imgQuality">Output quality<select id="imgQuality"><option value="0.65">Smaller</option><option value="0.8" selected>Balanced</option><option value="0.92">Higher</option></select></label>
+<label for="maxWidth">Maximum width (px)<input id="maxWidth" type="number" value="2000" min="100" max="10000" step="100" inputmode="numeric"></label>
+</div>
 <button id="runExtra" class="convert-btn"><span>Image Compressor</span><b>→</b></button>
 <p id="extraMessage" class="message" role="status" aria-live="polite"></p>
 </section></main>
