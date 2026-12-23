@@ -8,7 +8,10 @@
 <section id="extraWorkspace" class="clean-tool-card">
 <label class="field-title" for="extraFiles">Choose file</label>
 <input id="extraFiles" class="simple-file-input" type="file" accept="application/pdf" >
-<div id="extraOptions" class="extra-options"></div>
+<div id="extraOptions" class="extra-options" data-static-options="true">
+<label for="quality">Image quality<select id="quality"><option value="0.55">Smaller file</option><option value="0.7" selected>Balanced</option><option value="0.85">Higher quality</option></select></label>
+<label for="scale">Render scale<select id="scale"><option value="0.8">Smaller</option><option value="1" selected>Standard</option><option value="1.3">Sharper</option></select></label>
+</div>
 <button id="runExtra" class="convert-btn"><span>Compress PDF</span><b>→</b></button>
 <p id="extraMessage" class="message" role="status" aria-live="polite"></p>
 </section></main>
