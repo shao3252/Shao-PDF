@@ -2,7 +2,6 @@
 (() => {
 "use strict";
 const $ = id => document.getElementById(id);
-const cards = document.querySelectorAll("[data-tool]");
 const panel = $("extraWorkspace"), title = $("extraTitle"), desc = $("extraDescription");
 const files = $("extraFiles"), options = $("extraOptions"), run = $("runExtra"), msg = $("extraMessage");
 let active = document.body.dataset.tool || "image";
@@ -45,11 +44,6 @@ if(orgAction){
  orgAction.addEventListener("change",syncOrganizeFields);
  syncOrganizeFields();
 }
-cards.forEach(card=>card.addEventListener("click",()=>{
- active=card.dataset.tool;
- if(title) title.textContent=definitions[active][0];if(desc) desc.textContent=definitions[active][1];
- panel.scrollIntoView({behavior:"smooth",block:"start"});renderOptions();
-}));
 function status(t){if(msg)msg.textContent=t}
 function value(id){
  const el=$(id);
