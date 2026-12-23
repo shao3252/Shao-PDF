@@ -8,7 +8,11 @@
 <section id="extraWorkspace" class="clean-tool-card">
 <label class="field-title" for="extraFiles">Choose file</label>
 <input id="extraFiles" class="simple-file-input" type="file" accept="application/pdf" >
-<div id="extraOptions" class="extra-options"></div>
+<div id="extraOptions" class="extra-options" data-static-options="true">
+<label for="orgAction">Action<select id="orgAction"><option value="rotate" selected>Rotate all pages</option><option value="reorder">Reorder pages</option></select></label>
+<label for="degrees">Rotation degrees<select id="degrees"><option value="90" selected>90°</option><option value="180">180°</option><option value="270">270°</option></select></label>
+<label for="pageOrder" hidden>New page order<input id="pageOrder" type="text" value="" placeholder="e.g. 3,1,2" autocomplete="off"></label>
+</div>
 <button id="runExtra" class="convert-btn"><span>Organize PDF</span><b>→</b></button>
 <p id="extraMessage" class="message" role="status" aria-live="polite"></p>
 </section></main>
